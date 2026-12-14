@@ -1,34 +1,31 @@
 # penis-music-bot
 Discord bot for playing sound from youtube videos
 
-## Windows installation
+## Setup
 
-1. Clone the repo
-   
-   ```sh
-   git@github.com:Gerphelius/penis-music-bot.git
-   ```
-3. Install NPM packages
-   
-   ```sh
-   npm install
-   ```
-4. Rename `.env.example` to `.env` and enter Discord application info from https://discord.com/developers/applications/
+Only Docker is required.
 
-   ```js
-   APP_ID=<YOUR_APP_ID>
-   DISCORD_TOKEN=<YOUR_BOT_TOKEN>
-   PUBLIC_KEY=<YOUR_PUBLIC_KEY>
-   ```
-5. Download `yt-dlp.exe` from https://github.com/yt-dlp/yt-dlp?tab=readme-ov-file#release-files and `ffmpeg-master-latest-win64-gpl-shared.zip`from https://github.com/BtbN/FFmpeg-Builds/releases
-6. Add environment variables for yt-dlp.exe and ffmpeg.exe
-7. Register bot commands
+1. Copy `.env.example` to `.env` and set `DISCORD_TOKEN` from https://discord.com/developers/applications/
+2. Invite the bot with the `bot` and `applications.commands` scopes and the View Channel, Send Messages, Connect and Speak permissions
+3. Start it
 
    ```sh
-   npm run register
+   docker compose up -d --build
    ```
-8. Start bot
-   
-   ```
-   npm run deploy
-   ```
+
+## Commands
+
+- `/join` - join or move to your voice channel
+- `/leave` - leave the voice channel
+- `/play <url>` - play a YouTube video's audio
+- `/stop` - stop playback
+
+The bot leaves when no users remain in its voice channel.
+
+## Development
+
+- Logs: `docker compose logs -f`
+- After changing `src`: `docker compose restart`
+- After changing anything else: `docker compose up -d --build`
+
+yt-dlp is updated every time the container starts.
